@@ -1,0 +1,83 @@
+# 🐱 Build a Digital Pet Game
+
+A fun interactive virtual pet game built with **React + TypeScript + Vite**. Take care of your very own digital cat companion by feeding it, playing with it, and putting it to sleep!
+
+## ✨ Features
+
+- 🐾 **Name your pet** – Give your cat a unique name before starting the game
+- 😻 **Dynamic mood system** – Your pet's emoji changes based on its stats:
+  - 😊 Happy · 🤩 Excited · 😌 Content · 😢 Sad · 😴 Tired · 🤤 Hungry
+- 📊 **Three stats to manage:**
+  - 🍽️ **Hunger** – Increases over time, feed your pet to reduce it
+  - 😊 **Happiness** – Increases when playing, decreases over time
+  - ⚡ **Energy** – Increases when sleeping, decreases when playing
+- 🎮 **Three actions:**
+  - **EAT** – Reduces hunger, slightly increases energy
+  - **PLAY** – Increases happiness, costs energy
+  - **SLEEP** – Restores energy, slightly increases hunger
+
+## 🗂️ Project Structure
+
+```
+src/
+├── components/
+│   ├── PetGameWrapper.tsx   # Root component, manages game state (cat stats + screen)
+│   ├── PetName.tsx          # Name entry form (start screen)
+│   └── PetGame.tsx          # Main game view (pet interaction + stats)
+└── main.tsx                 # React entry point
+```
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18+)
+- npm
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/Dinh-Le-Tan-Huy/Build-a-Digital-Pet-Game.git
+
+# Navigate into the project folder
+cd Build-a-Digital-Pet-Game
+
+# Install dependencies
+npm install
+```
+
+### Running Locally
+
+```bash
+npm run dev
+```
+
+Open your browser at `http://localhost:5173` to play the game.
+
+### Building for Production
+
+```bash
+npm run build
+```
+
+## 🛠️ Tech Stack
+
+| Technology | Version |
+|---|---|
+| React | ^19.2.6 |
+| TypeScript | ~6.0.2 |
+| Vite | ^8.0.12 |
+
+## 🎮 How to Play
+
+1. Enter your cat's name and click **Start Game**
+2. Watch your pet's mood icon change as its stats fluctuate
+3. Keep your pet happy by:
+   - Clicking **EAT** when hunger gets high (> 70%)
+   - Clicking **PLAY** when happiness is low (< 30%)
+   - Clicking **SLEEP** when energy runs out (< 30%)
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
