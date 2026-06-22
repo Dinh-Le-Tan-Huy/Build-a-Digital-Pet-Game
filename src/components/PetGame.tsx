@@ -2,7 +2,11 @@ import { useState } from "react";
 import type { Cat } from "./PetGameWrapper";
 
 type PetGameProps = {
+<<<<<<< HEAD
   cat: Cat,
+=======
+  cat:Cat,
+>>>>>>> d68280573df51e18c6dd767d7ce3938349a3984d
   setCat: React.Dispatch<React.SetStateAction<Cat>>;
 };
 enum Action {
@@ -80,6 +84,7 @@ const getPetMood = (cat: Cat): PetMood => {
 
   return PetMood.CONTENT;
 };
+<<<<<<< HEAD
 export default function PetGame({ cat, setCat }: PetGameProps) {
   const mood = getPetMood(cat);
   const moodIcon = moodMap.get(mood);
@@ -120,4 +125,46 @@ export default function PetGame({ cat, setCat }: PetGameProps) {
     </div>
 
   </div>);
+=======
+export default function PetGame({cat, setCat}:PetGameProps) {
+    const mood = getPetMood(cat);
+    const moodIcon = moodMap.get(mood);
+
+    const handleEat = () => {
+        const catEatFn=actionMap.get(Action.EAT);
+        if(catEatFn){
+            setCat(catEatFn(cat));
+        }
+    }
+    const handlePlay = () => {
+        const catPlayFn=actionMap.get(Action.PLAY);
+        if(catPlayFn){
+            setCat(catPlayFn(cat));
+        }
+    }
+    const handleSleep = () => {
+        const catSleepFn=actionMap.get(Action.SLEEP);
+        if(catSleepFn){
+            setCat(catSleepFn(cat));
+        }
+    }
+
+    return (<div>
+        <div>
+            <div>{cat.name}</div>
+            <div>{moodIcon}</div>
+            <div>
+                <button onClick={handleEat}>EAT</button>
+                <button onClick={handlePlay}>PLAY</button>
+                <button onClick={handleSleep}>SLEEP</button>
+            </div>
+        </div>
+        <div>
+            <span>Hunger: {cat.hunger}</span>
+            <span>Happiness: {cat.happiness}</span>
+            <span>Energy: {cat.energy}</span>
+        </div>
+       
+    </div>);
+>>>>>>> d68280573df51e18c6dd767d7ce3938349a3984d
 }
